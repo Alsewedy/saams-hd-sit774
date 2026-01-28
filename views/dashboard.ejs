@@ -1,0 +1,148 @@
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <title>User Dashboard</title>
+</head>
+
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">SAAMS Dashboard</a>
+      <div class="d-flex">
+        <a href="/logout" class="btn btn-outline-light btn-sm mt-1">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+
+    <!-- Submit request -->
+    <div class="card shadow-sm mb-5">
+      <div class="card-header bg-white fw-bold">Submit New Audit Request</div>
+      <div class="card-body">
+        <form action="/submit-request" method="POST">
+          <div class="mb-3">
+            <label class="form-label">Description of System/Network to Audit:</label>
+            <textarea name="description" class="form-control" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+        </form>
+      </div>
+    </div>
+
+    <h4 class="mb-3">My Request History</h4>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Description</th>
+              <th>Audit Report</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="loadError" class="alert alert-danger mt-3 d-none">
+      Failed to load your requests. Please refresh and try again.
+    </div>
+
+  </div>
+
+  <!-- ================= MODAL ================= -->
+  <div class="modal fade" id="reportModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Audit Report</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="reportContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const table = document.getElementById('requestsTable');
+    const loadError = document.getElementById('loadError');
+
+    loadRequests();
+    setInterval(loadRequests, 3000);
+
+    async function loadRequests() {
+      try {
+        const res = await fetch('/api/my-requests');
+
+        if (!res.ok) {
+          loadError.classList.remove('d-none');
+          return;
+        }
+
+        loadError.classList.add('d-none');
+
+        const data = await res.json();
+
+        table.innerHTML = data.map(req => {
+          const dateStr = new Date(req.RequestDate).toLocaleDateString();
+
+          let badgeClass = 'bg-warning text-dark';
+          if (req.Status === 'Completed') badgeClass = 'bg-success';
+          else if (req.Status === 'Rejected') badgeClass = 'bg-danger';
+
+          let reportDisplay = '-';
+
+          if (req.Status === 'Completed') {
+            reportDisplay = `
+            <a class="btn btn-sm btn-outline-primary"
+               href="/api/request/${req.RequestID}/report.txt">
+              Download report
+            </a>`;
+          }
+          else if (req.Status === 'Pending' || req.Status === 'Audited') {
+            reportDisplay = `<span class="text-muted fst-italic">Under Review...</span>`;
+          }
+          else if (req.Status === 'Rejected') {
+            reportDisplay = `<span class="text-danger">Request Rejected</span>`;
+          }
+
+          return `
+          <tr>
+            <td>#${req.RequestID}</td>
+            <td>${escapeHtml(req.Description)}</td>
+            <td>${reportDisplay}</td>
+            <td>${dateStr}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(req.Status)}</span></td>
+          </tr>`;
+        }).join('');
+
+      } catch (e) {
+        loadError.classList.remove('d-none');
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+  </script>
+
+</body>
+
+</html>

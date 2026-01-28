@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>SAAMS Auditing - Services</title>
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: #0d6efd;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">SAAMS Auditing</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="resources.html">Resources</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/downloads/SAAMS_Project_Overview.pdf" download> Download Technical Overview</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <form class="d-flex me-2" action="/search" method="GET">
+                            <input class="form-control me-2" type="text" name="q" placeholder="Search..." required>
+                            <button class="btn btn-outline-primary" type="submit">Search</button>
+                        </form>
+                        <a href="login.html" class="btn btn-primary">Login</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <section class="text-center mb-5">
+            <h1 class="mb-3">Our Core Auditing Services</h1>
+            <p class="lead text-muted mx-auto" style="max-width: 800px;">
+                We help organisations improve security posture, identify risks, and meet compliance requirements using
+                our advanced <strong>SAAMS Logic Engine</strong>.
+            </p>
+        </section>
+
+        <section>
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card h-100 service-card p-3 text-center">
+                        <div class="card-body">
+                            <div class="service-icon">🛡️</div>
+                            <h3 class="card-title h4">Security Audit</h3>
+                            <p class="card-text text-muted mt-3">
+                                We review your technical controls, policies, and system configurations.
+                                Unlike manual audits, our approach removes subjectivity to identify gaps with 100%
+                                consistency.
+                            </p>
+                            <a href="contact.html" class="btn btn-outline-primary btn-sm mt-2">Request Audit</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 service-card p-3 text-center">
+                        <div class="card-body">
+                            <div class="service-icon">📊</div>
+                            <h3 class="card-title h4">Risk Assessment</h3>
+                            <p class="card-text text-muted mt-3">
+                                We identify key risks by calculating <strong>Likelihood × Impact</strong>.
+                                Our system automatically classifies risks (Low to Critical) based on standardized
+                                scoring ranges.
+                            </p>
+                            <a href="contact.html" class="btn btn-outline-primary btn-sm mt-2">Calculate Risk</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 service-card p-3 text-center">
+                        <div class="card-body">
+                            <div class="service-icon">✅</div>
+                            <h3 class="card-title h4">Compliance Review</h3>
+                            <p class="card-text text-muted mt-3">
+                                Assess your organization's alignment with global standards and frameworks including ISO
+                                27001, NIST, and CIS Controls.
+                            </p>
+                            <a href="contact.html" class="btn btn-outline-primary btn-sm mt-2">Check Compliance</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-light rounded p-5 mt-5 text-center">
+            <h2>Ready to Secure Your Infrastructure?</h2>
+            <p class="mb-4">Contact our team today for a free consultation.</p>
+            <a href="contact.html" class="btn btn-primary btn-lg">Contact Us Now</a>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-1">&copy; 2025 SAAMS Auditing. All rights reserved.</p>
+            <small>Last Update: December 2025 | Contact: info@saams-auditing.com</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
